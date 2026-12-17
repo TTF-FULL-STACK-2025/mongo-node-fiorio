@@ -1,4 +1,4 @@
-import type { Db } from "mongodb";
+import { ObjectId, type Db } from "mongodb";
 
 const COLLECTION = "ristoranti";
 
@@ -15,5 +15,13 @@ export const insertRistorante = async (db: Db, ristorante: TypeRistoranteInsert 
     }else{
         return await db.collection(COLLECTION).insertOne(ristorante);
     }
+
+}
+
+export const deleteRistorante = async (db: Db, ristoranteId: string) => {
+
+    return db.collection(COLLECTION).deleteOne({
+        _id: new ObjectId(ristoranteId),
+    });
 
 }
