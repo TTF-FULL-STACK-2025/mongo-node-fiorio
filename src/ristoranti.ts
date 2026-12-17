@@ -18,10 +18,20 @@ export const insertRistorante = async (db: Db, ristorante: TypeRistoranteInsert 
 
 }
 
-export const deleteRistorante = async (db: Db, ristoranteId: string) => {
+export const deleteOneRistorante = async (db: Db, ristoranteId: string) => {
 
     return db.collection(COLLECTION).deleteOne({
         _id: new ObjectId(ristoranteId),
     });
 
 }
+
+export const deleteManyRistorante = async (db: Db, ristoranteIds: string[]) => {
+
+    return db.collection(COLLECTION).deleteMany({
+        _id: { $in: ristoranteIds.map((id) => new ObjectId(id)) },
+    });
+
+}
+
+const updateOneResult = "";
