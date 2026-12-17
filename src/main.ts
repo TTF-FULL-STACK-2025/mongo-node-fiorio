@@ -1,6 +1,6 @@
 import { MongoClient } from "mongodb";
 import 'dotenv/config'
-import { insertRistorante } from "./ristoranti.js";
+import { deleteManyRistorante, insertRistorante } from "./ristoranti.js";
 import type {TypeRistoranteInsert} from './ristoranti.js'
 
 const uri = process.env.MONGO_URI;
@@ -84,18 +84,27 @@ const dbFood = mongoClient.db(dbname);
 
 // console.log(insertBKResurt)
 
-const Spontini: TypeRistoranteInsert = {
-    nome: "Spontini",
-    cucina: "pizza",
-    zona: "Cesano Boscone"
-}
+// const Spontini: TypeRistoranteInsert = {
+//     nome: "Spontini",
+//     cucina: "pizza",
+//     zona: "Cesano Boscone"
+// }
 
-const PaninoPerfetto: TypeRistoranteInsert = {
-    nome: "Panino Perfetto",
-    cucina: "panini",
-    zona: "Lodi City"
-}
+// const PaninoPerfetto: TypeRistoranteInsert = {
+//     nome: "Panino Perfetto",
+//     cucina: "panini",
+//     zona: "Lodi City"
+// }
 
-const insertManyResurt = await insertRistorante(dbFood, [Spontini, PaninoPerfetto])
+// const insertManyResurt = await insertRistorante(dbFood, [Spontini, PaninoPerfetto])
 
-console.log(insertManyResurt)
+// console.log(insertManyResurt)
+
+const ristoranteIdsDaEliminare: string[] = [
+    "6b23c97410b3c5138b31e1f1",
+    "6b23c7ca8d1a09cc7880a17e",
+];
+
+const deleteManyResult = await deleteManyRistorante(dbFood, ristoranteIdsDaEliminare);
+
+console.log(deleteManyResult);
